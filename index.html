@@ -42,8 +42,8 @@
 <body>
   <div class="card" id="card">
     <div class="badge" id="who">Доступ по QR</div>
-    <h1 id="title">Загрузка...</h1>
-    <div class="riddle" id="riddle"></div>
+    <h1 id="title">Загадка для разблокировки</h1>
+    <div class="riddle" id="riddle">Ответь на вопрос, чтобы открыть поздравление.</div>
     <form id="form">
       <input id="answer" type="text" placeholder="Введи ответ..." autocomplete="off" required />
       <button type="submit">Разблокировать поздравление</button>
@@ -53,53 +53,97 @@
   </div>
 
   <script>
-    const profiles = {
-      mom: {
-        who: "Профиль: МАМА",
-        title: "Загадка для разблокировки",
-        riddle: "Что в нашем доме может быть одновременно «всё готово», «ничего нет» и «подогрей, а то остынет»?",
-        answers: ["еда", "ужин", "обед", "завтрак", "хавчик"],
-        hint: "Не холодильник, хотя ты сейчас наверняка смотришь в его сторону.",
-        congrats: "Доступ открыт! Официально закрываем вопрос «что приготовить»: спасибо, что держишь весь дом на плаву. С праздником!"
-      },
-      dad: {
-        who: "Профиль: ПАПА",
-        title: "Диагностика системы",
-        riddle: "Какой прибор в квартире чинится исключительно фразой «дай сюда, я сейчас», даже если до этого работал?",
-        answers: ["пульт", "роутер", "телевизор", "телек", "комп", "ноут"],
-        hint: "Обычно лежит между диваном и реальностью.",
-        congrats: "Система восстановлена! Твоя аура мастера всё равно решает. С праздником — пусть в этом году ничего не ломается!"
-      },
-      sis: {
-        who: "Профиль: СЕСТРА",
-        title: "Проверка на выживание",
-        riddle: "Что весит 0 грамм, но запускает фразу «ну всё, я сейчас маме скажу» быстрее, чем падает пинг?",
-        answers: ["подколка", "шутка", "мем", "прикол", "сарказм"],
-        hint: "Чистый урон по нервам без физического контакта.",
-        congrats: "Перемирие активировано… ровно до первого смешного повода. С праздником!"
-      },
-      grandma: {
-        who: "Профиль: БАБУШКА",
-        title: "Проверка стратегических запасов",
-        riddle: "Что в доме всегда есть «на всякий случай», даже когда все говорят, что ничего не нужно, и способно вылечить любое настроение за 5 минут?",
-        answers: ["варенье", "пирожки", "чай", "конфеты", "компот", "закрутки", "блины"],
-        hint: "Внуки обычно находят это в банке, кастрюле или заветном шкафчике.",
-        congrats: "Доступ подтверждён! Главный отдел снабжения и заботы работает без сбоев. С праздником — и пусть в запасах всегда будет повод улыбнуться!"
+    (function () {
+      const profiles = {
+        mom: {
+          who: "Профиль: МАМА",
+          title: "Загадка для разблокировки",
+          riddle: "Что в нашем доме может быть одновременно «всё готово», «ничего нет» и «подогрей, а то остынет»?",
+          answers: ["еда", "ужин", "обед", "завтрак", "хавчик"],
+          hint: "Не холодильник, хотя ты сейчас наверняка смотришь в его сторону.",
+          congrats: "Доступ открыт! Официально закрываем вопрос «что приготовить»: спасибо, что держишь весь дом на плаву. С праздником!"
+        },
+        dad: {
+          who: "Профиль: ПАПА",
+          title: "Загадка: диагностика системы",
+          riddle: "Какой прибор в квартире чинится исключительно фразой «дай сюда, я сейчас», даже если до этого работал?",
+          answers: ["пульт", "роутер", "телевизор", "телек", "комп", "ноут"],
+          hint: "Обычно лежит между диваном и реальностью.",
+          congrats: "Система восстановлена! Твоя аура мастера всё равно решает. С праздником — пусть в этом году ничего не ломается!"
+        },
+        sis: {
+          who: "Профиль: СЕСТРА",
+          title: "Загадка: проверка на выживание",
+          riddle: "Что весит 0 грамм, но запускает фразу «ну всё, я сейчас маме скажу» быстрее, чем падает пинг?",
+          answers: ["подколка", "шутка", "мем", "прикол", "сарказм"],
+          hint: "Чистый урон по нервам без физического контакта.",
+          congrats: "Перемирие активировано… ровно до первого смешного повода. С праздником!"
+        },
+        grandma: {
+          who: "Профиль: БАБУШКА",
+          title: "Загадка: стратегические запасы",
+          riddle: "Что в доме всегда есть «на всякий случай», даже когда все говорят, что ничего не нужно, и способно вылечить любое настроение за 5 минут?",
+          answers: ["варенье", "пирожки", "чай", "конфеты", "компот", "закрутки", "блины"],
+          hint: "Внуки обычно находят это в банке, кастрюле или заветном шкафчике.",
+          congrats: "Доступ подтверждён! Главный отдел снабжения и заботы работает без сбоев. С праздником — и пусть в запасах всегда будет повод улыбнуться!"
+        }
+      };
+
+      const whoEl = document.getElementById("who");
+      const titleEl = document.getElementById("title");
+      const riddleEl = document.getElementById("riddle");
+      const msgEl = document.getElementById("msg");
+      const congratsEl = document.getElementById("congrats");
+      const cardEl = document.getElementById("card");
+      const formEl = document.getElementById("form");
+      const inputEl = document.getElementById("answer");
+
+      let key = "mom";
+      try {
+        const params = new URLSearchParams(window.location.search);
+        key = (params.get("u") || "mom").toLowerCase();
+      } catch (e) {
+        key = "mom";
       }
-    };
 
-    const params = new URLSearchParams(location.search);
-    const key = (params.get("u") || "mom").toLowerCase();
-    const data = profiles[key] || profiles.mom;
+      const data = profiles[key] || profiles.mom;
+      whoEl.textContent = data.who;
+      titleEl.textContent = data.title;
+      riddleEl.textContent = data.riddle;
 
-    const norm = s => s.toLowerCase().replace(/ё/g, "е").replace(/[^а-яa-z0-9\s]/gi, "").trim();
+      const norm = (str) => String(str || "")
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/[^а-яa-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
 
-    document.getElementById("who").textContent = data.who;
-    document.getElementById("title").textContent = data.title;
-    document.getElementById("riddle").textContent = data.riddle;
+      let tries = 0;
 
-    let tries = 0;
-    const card = document.getElementById("card");
-    const msg = document.getElementById("msg");
-    const congrats = document.getElementById("congrats");
-    const form
+      formEl.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const val = norm(inputEl.value);
+        const ok = data.answers.some((a) => {
+          const cleanA = norm(a);
+          return val === cleanA || val.includes(cleanA);
+        });
+
+        if (ok) {
+          msgEl.textContent = "";
+          formEl.style.display = "none";
+          congratsEl.style.display = "block";
+          congratsEl.textContent = data.congrats;
+        } else {
+          tries += 1;
+          cardEl.classList.remove("shake");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("shake");
+          msgEl.textContent = tries >= 2
+            ? "Мимо. Подсказка: " + data.hint
+            : "Не угадал(а), пробуй ещё.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
